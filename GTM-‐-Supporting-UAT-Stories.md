@@ -464,28 +464,28 @@ As an employer, I want the job creation form to enforce validation rules so that
 
 - **Steps**: Complete student registration via email.
 - **Expected Result**: Student receives confirmation email; optional push notification.
-- **Status:** ✅ Pass ☐ Fail ☐ Retest
+- **Status:** ✅ Pass ☐ Fail ☐ Retest ☐ Not implemented
 - **Comments**:
 
 ### **GTM-4.1.2 - Job Matching Alert**
 
 - **Steps**: System generates new job match for student.
 - **Expected Result**: Push notification + optional email sent about new matched job(s).
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest ✅ Not implemented (cause we are not in a position to skim the whole 100000 users when a new single job post is published.)
 - **Comments**:
 
 ### **GTM-4.1.3 - Application Received**
 
 - **Steps**: Student applies to a job.
 - **Expected Result**: Email and push notification confirming application received.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented
 - **Comments**:
 
 ### **GTM-4.1.4 - Employer Updates Job**
 
 - **Steps**: Employer updates or closes job student applied to.
 - **Expected Result**: Student receives push + email notification.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented (what would be the intent here?)
 - **Comments**:
 
 ---
@@ -496,21 +496,26 @@ As an employer, I want the job creation form to enforce validation rules so that
 
 - **Steps**: Candidate applies to employer’s job posting.
 - **Expected Result**: Employer receives email + push notification about new application.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented (isnt it the same as 4.1.3?)
 - **Comments**:
 
 ### **GTM-4.2.2 - Candidate Shortlist / Communication**
 
 - **Steps**: Employer shortlists candidate and sends email from candidate table/detail.
 - **Expected Result**: Candidate receives email; employer sees confirmation.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented 9there i sno such defined flow yet, as this stage, the meployer can only send direct email)
 - **Comments**:
 
 ### **GTM-4.2.3 - Job Status Changes**
 
+- **Steps**: Employer submit job posting for approval.
+- **Expected Result**: Admins recipients list (defined in settings) receives email + optional push notification about job status update.
+- **Status:** ☐ Pass ☐ Fail ✅ Retest ☐ Not implemented
+- **Comments**:
+
 - **Steps**: Admin approves/rejects employer job posting.
 - **Expected Result**: Employer receives email + optional push notification about job status update.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented (TODO quick)
 - **Comments**:
 
 ---
@@ -521,28 +526,31 @@ As an employer, I want the job creation form to enforce validation rules so that
 
 - **Steps**: Complete Stripe / PromptPay payment.
 - **Expected Result**: User receives email + optional push confirming successful payment.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented in the platform, does Stripe send one?
 - **Comments**:
 
 ### **GTM-4.3.2 - Failed Payment**
 
 - **Steps**: Payment fails (e.g., card declined, Stripe error).
 - **Expected Result**: User receives email + optional push indicating failure; instructions for retry.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest ✅ Not implemented in the platform, does Stripe send one?
 - **Comments**:
 
 ### **GTM-4.3.3 - Subscription Renewal / Expiry**
 
 - **Steps**: Subscription renewal occurs or is about to expire.
 - **Expected Result**: User receives email + push notification about upcoming renewal or expiry.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
-- **Comments**:
+- **Status:** ☐ Pass ☐ Fail ☐ Retest ✅ Dev in progress
+- **Comments**: process: 
+    - Creates renewal intents 7 days before expiry for PromptPay subscriptions
+    - Sends reminder emails at 7, 5, 3, and 1 day intervals
+    - Manages grace period (7 days after expiry) with reminders every 2 days
 
 ### **GTM-4.3.4 - Refund Processed**
 
 - **Steps**: Cancel subscription → refund issued.
 - **Expected Result**: User + admin receives email + push confirming refund processed.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ✅ Retest  ✅ Not implemented, at Stripe level maybe ?
 - **Comments**:
 
 ---
@@ -557,19 +565,19 @@ As an admin, I want to receive notifications for key platform events.
 
 - **Steps**: Employer completes registration.
 - **Expected Result**: Admin receives email notification with employer details.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented (TODO quick)
 - **Comments**:
 
-### **GTM-4.4.2 - New Job Post Created**
+### **GTM-4.4.2 - New Job Post Submitted**
 
-- **Steps**: Employer submits a new job posting.
-- **Expected Result**: Admin receives email notification with job details.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Steps**: Employer submits a new job posting for approval.
+- **Expected Result**: Admin receives email notification with job details. Admin recipients list to be defined in Job Portal settings
+- **Status:** ☐ Pass ☐ Fail  ✅ Retest
 - **Comments**:
 
 ### **GTM-4.4.3 - Refund Notification**
 
 - **Steps**: Refund processed via Stripe.
 - **Expected Result**: Admin receives notification with details.
-- **Status:** ☐ Pass ☐ Fail ☐ Retest
+- **Status:** ☐ Pass ☐ Fail ✅ Retest  ✅ Not implemented ? maybe already done with Sripe
 - **Comments**:
