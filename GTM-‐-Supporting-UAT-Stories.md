@@ -89,7 +89,7 @@
 <ul>
 <li><strong>Steps</strong>: Enter non-work email (e.g., <a href="http://gmail.com/">Gmail.com</a>) → Submit.</li>
 <li><strong>Expected Result</strong>: System rejects with error message.</li>
-<li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest  ✅ Not implemented</li>
+<li><strong>Status:</strong> ✅ Pass ☐ Fail ☐ Retest  ☐ Not implemented</li>
 <li><strong>Comments</strong>:</li>
 </ul>
 <hr>
@@ -151,6 +151,9 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <li>when submitting with Education → Start/End Year fields empty, platform return red error message</li>
 </ul>
 </li>
+<li>
+<p><a href="https://github.com/Voilaah/skillup-jobportal-hub/issues/25">https://github.com/Voilaah/skillup-jobportal-hub/issues/25</a></p>
+</li>
 </ul>
 <h3><strong>GTM-2.2.2 - Field Type Validation</strong></h3>
 <ul>
@@ -162,6 +165,7 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <li>Repeater Questions missing red validator message</li>
 <li>Year of Experience red missing validator message</li>
 <li>The Learning Goal field is required for submission even though it’s marked as non-mandatory</li>
+<li><a href="https://github.com/Voilaah/skillup-jobportal-hub/issues/26">https://github.com/Voilaah/skillup-jobportal-hub/issues/26</a></li>
 </ul>
 </li>
 </ul>
@@ -186,6 +190,7 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <ul>
 <li>For education → start/end year could be 100 years apart</li>
 <li>For Experience→ end date could be future date.</li>
+<li><a href="https://github.com/Voilaah/skillup-jobportal-hub/issues/27">https://github.com/Voilaah/skillup-jobportal-hub/issues/27</a></li>
 </ul>
 </li>
 </ul>
@@ -198,6 +203,7 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <ul>
 <li>Unable to delete uploaded resume</li>
 <li>When uploading replacement resume, user is brought to step 1 without indication if reupload is successfully</li>
+<li><a href="https://github.com/Voilaah/skillup-jobportal-hub/issues/28">https://github.com/Voilaah/skillup-jobportal-hub/issues/28</a></li>
 </ul>
 </li>
 </ul>
@@ -390,30 +396,41 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <li><strong>Steps</strong>: Admin cancel subscription → Trigger refund via Stripe.</li>
 <li><strong>Expected Result</strong>: Refund processed; account updated; confirmation sent.</li>
 <li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
-<li><strong>Comments</strong>:</li>
-</ul>
-<h3>GTM-3.4.2 - Failed Payment Retry</h3>
+<li><strong>Comments</strong>:
 <ul>
-<li><strong>Steps</strong>: Attempt payment with invalid card → Retry with valid card.</li>
-<li><strong>Expected Result</strong>: Failed payment logged; retry successful → account updated.</li>
-<li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
-<li><strong>Comments</strong>:</li>
+<li>Jax: Can we test this on our own? Or do we get client to test?</li>
 </ul>
-<h3>GTM-3.4.3 - PromptPay Non-Recurring Payment</h3>
+</li>
+</ul>
+<h3>GTM-3.4.2 - PromptPay Non-Recurring Payment</h3>
 <ul>
 <li><strong>Steps</strong>: Pay via PromptPay (one-time).</li>
 <li><strong>Expected Result</strong>: Payment successful; account updated; receipt sent.</li>
+<li><strong>Status:</strong> ✅ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
+<li><strong>Comments</strong>:</li>
+</ul>
+<h3>GTM-3.4.2 - PromptPay Recurring Payment</h3>
+<ul>
+<li><strong>Steps</strong>: Attempt payment to next billing cycle invoice</li>
+<li><strong>Expected Result</strong>: Scan QR Code on email; successful → subscription status updated.</li>
 <li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
 <li><strong>Comments</strong>:</li>
 </ul>
-<h3>GTM-3.4.4 - Subscription Upgrade / Downgrade</h3>
+<h3>GTM-3.4.4 - Credit Card Payment</h3>
+<ul>
+<li><strong>Steps</strong>: Pay via Credit Card.</li>
+<li><strong>Expected Result</strong>: Payment successful; account updated; receipt sent.</li>
+<li><strong>Status:</strong> ✅ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
+<li><strong>Comments</strong>:</li>
+</ul>
+<h3>GTM-3.4.5 - Subscription Upgrade / Downgrade</h3>
 <ul>
 <li><strong>Steps</strong>: Upgrade Free → Pro / Downgrade Pro → Free.</li>
 <li><strong>Expected Result</strong>: Account features adjusted; notifications sent.</li>
 <li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ☐ Not implemented</li>
 <li><strong>Comments</strong>:</li>
 </ul>
-<h3>GTM-3.4.5 - Subscription Cancellation Mid-Cycle</h3>
+<h3>GTM-3.4.6 - Subscription Cancellation Mid-Cycle</h3>
 <ul>
 <li><strong>Steps</strong>: Cancel subscription mid-cycle.</li>
 <li><strong>Expected Result</strong>: Access removed at correct date; notifications sent; billing updated.</li>
@@ -456,6 +473,7 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <ul>
 <li>Ability to submit when not all the mandatory fields are populated</li>
 <li>There’s no validation fields that inform user submission is blocked because of missing mandatory field</li>
+<li><a href="https://github.com/Voilaah/skillup-jobportal-hub/issues/29">https://github.com/Voilaah/skillup-jobportal-hub/issues/29</a></li>
 </ul>
 </li>
 </ul>
@@ -591,16 +609,17 @@ Able to successfully submit even though the mandatory fields are not completed:<
 <ul>
 <li><strong>Steps</strong>: Complete Stripe / PromptPay payment.</li>
 <li><strong>Expected Result</strong>: User receives email + optional push confirming successful payment.</li>
-<li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ✅ Not implemented</li>
+<li><strong>Status:</strong> ☐ Pass  ❌ Fail ☐ Retest ✅ Not implemented</li>
 <li><strong>Comments</strong>:
 <ul>
 <li>Platform does not currently send notifications. Confirm if Stripe handles this automatically.</li>
+<li>Tested, no email is received from Striped.</li>
 </ul>
 </li>
 </ul>
 <h3>GTM-4.3.2 - Failed Payment</h3>
 <ul>
-<li><strong>Steps</strong>: Payment fails (e.g., card declined, Stripe error).</li>
+<li><strong>Steps</strong>: Payment fails during next billing cycle (e.g., card declined, Stripe error).</li>
 <li><strong>Expected Result</strong>: User receives email + optional push indicating failure; instructions for retry.</li>
 <li><strong>Status:</strong> ☐ Pass ☐ Fail ☐ Retest ✅ Not implemented</li>
 <li><strong>Comments</strong>:
